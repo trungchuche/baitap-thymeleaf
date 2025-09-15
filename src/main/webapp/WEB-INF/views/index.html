@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="/layout :: head">
+    <title>ListProduct</title>
+    <style>
+        .btn-edit {
+            background-color: #2196F3;
+            color: white;
+            padding: 4px 12px;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            margin-right: 2px;
+            transition: background 0.2s;
+        }
+        .btn-edit:hover {
+            background-color: #1565C0;
+        }
+        .btn-delete {
+            background-color: #f44336;
+            color: white;
+            padding: 4px 12px;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            margin-right: 2px;
+            transition: background 0.2s;
+        }
+        .btn-delete:hover {
+            background-color: #b71c1c;
+        }
+        .btn-view {
+            background-color: #4CAF50;
+            color: white;
+            padding: 4px 12px;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .btn-view:hover {
+            background-color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+<h3>Products</h3>
+<p>
+    <a th:href="@{/products/create}">
+        Add New Product
+    </a>
+</p>
+<p>
+    <form th:action="@{/products/search}" method="get">
+        <input type="text" name="keyword" placeholder="Tìm sản phẩm..." />
+        <button type="submit">Tìm kiếm</button>
+    </form>
+</p>
+<div class="notify">
+    <div th:if="${success}">
+        <span th:text="${success}"></span>
+    </div>
+</div>
+<table id="products">
+    <thead>
+    <tr>
+        <td>ID</td>
+        <td>NAME</td>
+        <td>GIÁ</td>
+        <td colspan="3">CHỨC NĂNG</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="row,rowStat : ${products}">
+        <td th:text="${row.id}"></td>
+        <td th:text="${row.name}"></td>
+        <td th:text="${row.price}"></td>
+        <td><a th:href="@{/products/{id}/edit(id=${row.getId()})}">edit</a></td>
+        <td><a th:href="@{/products/{id}/delete(id=${row.getId()})}">delete</a></td>
+        <td><a th:href="@{/products/{id}/view(id=${row.getId()})}">view</a></td>
+    </tr>
+    </tbody>
+</table>
+<footer th:replace="/layout :: footer"></footer>
+</body>
+</html>
